@@ -82,4 +82,11 @@ void Finish()
 
 static long Price(int minutes) => 2L * minutes;
 
-void Report() => Console.WriteLine("Отчёт пока недоступен.");
+void Report()
+{
+    int free = seats.Count(nick => nick == null);
+    Console.WriteLine($"Свободно: {free}");
+    Console.WriteLine($"Занято: {seats.Length - free}");
+    Console.WriteLine($"Завершено: {payments.Count}");
+    Console.WriteLine($"Выручка: {payments.Sum()} ₽");
+}
