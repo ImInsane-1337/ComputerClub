@@ -1,6 +1,7 @@
 using System.Text;
 
 Console.InputEncoding = Console.OutputEncoding = new UTF8Encoding(false);
+string?[] seats = new string?[5];
 while (true)
 {
     Console.WriteLine("\nКомпьютерный клуб");
@@ -20,7 +21,41 @@ while (true)
     }
 }
 
-void ShowHall() => Console.WriteLine("Зал ещё не настроен.");
-void Start() => Console.WriteLine("Сеансы пока недоступны.");
+int? ReadSeat()
+{
+    Console.Write("Номер места (1–5): ");
+    if (int.TryParse(Console.ReadLine(), out int number) && number >= 1 && number <= seats.Length)
+        return number - 1;
+    Console.WriteLine("Введите номер от 1 до 5.");
+    return null;
+}
+
+void ShowHall()
+{
+    for (int i = 0; i < seats.Length; i++)
+        Console.WriteLine($"№ {i + 1}: {seats[i] ?? "Свободно"}");
+}
+
+void Start()
+{
+    if (ReadSeat() is not int seat) return;
+    if (seats[seat] != null)
+    {
+        Console.WriteLine("Место занято.");
+        return;
+    }
+    Console.Write("Ник: ");
+    string? nick = Console.ReadLine()?.Trim();
+    if (string.IsNullOrEmpty(nick))
+        Console.WriteLine("Ник не может быть пустым.");
+    else if (seats.Contains(nick, StringComparer.OrdinalIgnoreCase))
+        Console.WriteLine("Ник уже используется.");
+    else
+    {
+        seats[seat] = nick;
+        Console.WriteLine($"Сеанс начат. Место № {seat + 1}, игрок {nick}.");
+    }
+}
+
 void Finish() => Console.WriteLine("Оплата пока недоступна.");
 void Report() => Console.WriteLine("Отчёт пока недоступен.");
