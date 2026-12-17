@@ -2,6 +2,7 @@ using System.Text;
 
 Console.InputEncoding = Console.OutputEncoding = new UTF8Encoding(false);
 string?[] seats = new string?[5];
+var payments = new List<long>();
 while (true)
 {
     Console.WriteLine("\nКомпьютерный клуб");
@@ -57,5 +58,28 @@ void Start()
     }
 }
 
-void Finish() => Console.WriteLine("Оплата пока недоступна.");
+void Finish()
+{
+    if (ReadSeat() is not int seat) return;
+    if (seats[seat] == null)
+    {
+        Console.WriteLine("Место свободно.");
+        return;
+    }
+    Console.Write("Длительность в минутах: ");
+    if (!int.TryParse(Console.ReadLine(), out int minutes) || minutes <= 0)
+    {
+        Console.WriteLine("Введите целое число больше нуля.");
+        return;
+    }
+
+    long amount = Price(minutes);
+    payments.Add(amount);
+    seats[seat] = null;
+    Console.WriteLine($"Сеанс: {minutes} мин. Оплата: {amount} ₽");
+    Console.WriteLine($"Место № {seat + 1} освобождено.");
+}
+
+static long Price(int minutes) => 2L * minutes;
+
 void Report() => Console.WriteLine("Отчёт пока недоступен.");
