@@ -80,7 +80,7 @@ void Finish()
     Console.WriteLine($"Место № {seat + 1} освобождено.");
 }
 
-static long Price(int minutes) => 2L * minutes;
+static long Price(int minutes) => ((minutes + 14L) / 15) * 30;
 
 void Report()
 {
